@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MaEfHzLCAgcTrZ6O9yLPAERsx3z/msCTswr3LxJC2Yc='; style-src 'sha256-cVgHyjQ8AkpjIVf1Vao7KSkATCwsrhmKr1IKmI0cbtc='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFB8B0">
+<meta property="og:title" content="Furst Date">
+<meta property="og:description" content="A pet would like to meet your pet.">
+<link rel="icon" href="data:,">
+<title>Furst Date</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:#FFB8B0 linear-gradient(180deg,#FFC9C0 0,#FFB8B0 45%,#F79C97 100%) fixed;color:#3A1420;font:700 17px/1.4 Cochin,"Hiragino Mincho ProN","AppleMyungjo",Georgia,"Times New Roman",serif;text-align:center;-webkit-font-smoothing:antialiased}
+main{max-width:440px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px max(28px,env(safe-area-inset-bottom))}
+[hidden]{display:none!important}
+.brand,h1,h2,.warn b{font-family:"Snell Roundhand","SnellRoundhand-Bold","Hiragino Mincho ProN","AppleMyungjo",Georgia,serif;font-weight:700}
+.brand{color:#B3152B;font-size:27px;line-height:1.2;margin-bottom:8px}
+h1{color:#3A1420;font-size:31px;line-height:1.15;overflow-wrap:anywhere;text-wrap:balance}
+:lang(ja) h1,:lang(ko) h1{font-size:25px;line-height:1.35}
+:lang(ko){word-break:keep-all}
+:lang(ja){word-break:auto-phrase}
+.sub{margin:8px auto 0;max-width:340px;font-size:16px;text-wrap:balance}
+#card{position:relative;margin:20px auto 0;padding:32px 30px 30px;filter:drop-shadow(0 7px 12px rgba(94,20,32,.28))}
+#lace{position:absolute;inset:0;width:100%;height:100%}
+#lacePath{fill:#FFF3E2}
+#laceLine{fill:none;stroke:#CBA35A;stroke-width:1.4}
+#pet,.gone{position:relative;display:block;width:78%;max-width:270px;margin:0 auto;filter:drop-shadow(0 3px 5px rgba(94,20,32,.3))}
+h2{position:relative;font-size:37px;line-height:1.2;margin-top:8px;overflow-wrap:anywhere}
+:lang(ja) h2,:lang(ko) h2{font-size:31px}
+.where{position:relative;color:#0E6B60;font-size:15px;display:flex;justify-content:center;align-items:center;gap:9px}
+.treat{width:25px;height:13px;fill:#D7263D;flex:none}
+.flip{transform:scaleX(-1)}
+#lines{position:relative;margin-top:9px;font-size:18px;line-height:1.3;text-wrap:balance}
+#lines p{margin-top:5px}
+.warn{position:relative;display:inline-block;margin-top:14px;padding:6px 16px 7px;background:linear-gradient(180deg,#D92A41,#B8172D);color:#FFF3E2;font-size:16px;text-wrap:balance;clip-path:polygon(0 6%,40% 0,100% 5%,99% 96%,60% 100%,1% 95%);transform:rotate(-1deg)}
+.warn b{font-size:20px}
+:lang(ja) .warn b,:lang(ko) .warn b{font-size:16px}
+.seal{position:absolute;right:2px;top:2px;width:74px;height:74px;transform:rotate(9deg);filter:drop-shadow(0 3px 3px rgba(94,20,32,.45))}
+.button{display:block;margin:20px 6px 0;padding:16px 18px;border-radius:12px;background:linear-gradient(180deg,#E13A50,#B8172D);color:#FFF6EA;font-size:20px;line-height:1.25;text-decoration:none;box-shadow:0 5px 11px rgba(94,20,32,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.button:active{transform:translateY(1px)}
+.button:focus-visible{outline:3px solid #3A1420;outline-offset:3px}
+.gone{margin-top:22px;margin-bottom:18px}
+#get{margin:15px auto 0;max-width:350px;font-size:15px;text-wrap:balance}
+#note{margin:10px auto 0;max-width:330px;font-size:13px;opacity:.82;text-wrap:balance}
+</style>
+</head>
+<body>
+<main>
+<p class="brand">Furst Date</p>
+<section id="good" hidden>
+<h1 id="title"></h1>
+<p id="sub" class="sub"></p>
+<article id="card">
+<svg id="lace" aria-hidden="true"><path id="lacePath" fill-rule="evenodd"/><rect id="laceLine" x="19" y="19" rx="12"/></svg>
+<svg id="pet" viewBox="0 0 400 400" role="img"></svg>
+<h2 id="name"></h2>
+<p class="where"><svg class="treat" viewBox="0 0 100 52" aria-hidden="true"><path/></svg><span id="place"></span><svg class="treat flip" viewBox="0 0 100 52" aria-hidden="true"><path/></svg></p>
+<div id="lines"></div>
+<p class="warn"><b id="warnWord"></b> <span id="warnText"></span></p>
+<svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="wax" cx="38%" cy="28%" r="80%"><stop offset="0" stop-color="#F0606E"/><stop offset=".5" stop-color="#C81F35"/><stop offset="1" stop-color="#7E0D20"/></radialGradient></defs><path d="M112.9 60.0L114.8 64.8L114.0 69.5L110.6 73.5L105.7 76.6L101.3 79.3L98.4 82.2L96.7 85.7L95.4 89.7L93.4 93.4L90.8 96.7L87.8 99.7L84.6 102.6L81.1 105.1L77.0 106.7L72.5 106.8L68.1 105.8L63.9 105.0L60.0 105.7L55.8 108.2L51.0 111.3L45.8 113.1L41.0 112.3L37.2 108.9L34.4 104.4L32.0 100.0L29.4 96.5L26.5 93.5L23.6 90.5L21.1 87.2L18.7 83.8L16.2 80.4L13.4 77.0L11.2 73.1L10.7 68.7L12.2 64.2L14.9 60.0L17.2 56.3L17.5 52.5L15.9 48.2L13.6 43.1L12.5 37.8L13.5 33.2L16.4 29.5L20.3 26.7L24.2 24.2L27.8 21.7L31.6 19.4L35.6 17.7L39.6 16.3L43.5 14.6L47.2 12.1L51.1 9.3L55.4 7.4L60.0 7.7L64.3 10.6L68.0 14.8L71.1 18.5L74.5 20.2L78.6 20.1L83.4 19.5L88.2 19.8L92.4 21.4L95.8 24.2L98.7 27.5L101.4 31.0L103.6 34.8L105.0 39.0L105.5 43.4L105.9 47.7L107.2 51.7L109.8 55.6Z" fill="url(#wax)"/><circle cx="60" cy="60" r="35" fill="#B81A30" stroke="#8E1024" stroke-width="2.5"/><path d="M33 47A31 31 0 0 1 60 29" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/><g transform="translate(38 37) scale(.44)"><path id="seal" fill="#6E0A1B" fill-rule="evenodd"/></g></svg>
+</article>
+<a id="open" class="button" href="#"></a>
+</section>
+<section id="bad" hidden>
+<svg class="gone" viewBox="0 0 400 400" aria-hidden="true"><defs><clipPath id="hole"><ellipse cx="200" cy="200" rx="180" ry="194"/></clipPath><linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D98F"/><stop offset=".3" stop-color="#B9822F"/><stop offset=".55" stop-color="#F0D088"/><stop offset="1" stop-color="#9C6A24"/></linearGradient></defs><g clip-path="url(#hole)"><path d="M0 0H400V400H0Z" fill="#9FB3CF"/><path d="M0 300H400V400H0Z" fill="#6E84A6"/><g id="tail"></g></g><ellipse cx="200" cy="200" rx="180" ry="194" fill="none" stroke="url(#brass)" stroke-width="9"/></svg>
+<h1 id="badTitle"></h1>
+<p id="badText" class="sub"></p>
+</section>
+<p id="get"></p>
+<p id="note"></p>
+<noscript><p class="sub">This card is drawn in your browser. Please allow scripts for this page.</p></noscript>
+</main>
+<script>"use strict";
+const TEXT = {"en":{"hello":"{A} would like to meet your pet","helloSub":"A real pet, sent by someone you know. Your pet decides.","yes":"{A} said yes!","yesSub":"Your pet has plans now. Open the card and go along.","place":"at a friend’s house","warning":"Warning:","open":"Let my pet decide","openYes":"Open the good news","get":"The button needs the app. Look for “Furst Date” in the App Store on your iPhone.","note":"This card exists only in this link. Nothing is stored, nobody is counted.","badTitle":"This pet has already left","badText":"There was a card in this link, but a piece of it is missing. Ask for the message again and open the whole link.","own":[["Sleeps in the middle of the bed.","Is in charge here. It has been discussed.","Understands every word and lets nothing show.","Has a favorite chair. It used to be yours.","Can open doors. Closing them is your job.","Comes when called. If it’s convenient.","Is small for a lion.","Works as an alarm clock. Sundays too.","Has perfect manners when someone is watching.","Knows the sound of every cupboard.","Went to school. For two days.","Looks innocent. Practices daily."],["Hates the vacuum.","Doesn’t trust balloons.","Has an old quarrel with a lamp post.","Finds Mondays too loud.","Drinks only from your glass.","Can’t stand closed doors.","Never steps on the third stair.","Takes umbrellas personally.","Eats everything except what you bought.","Leaves the room when you sing.","Refuses to discuss the bath.","Thinks the neighbors are overrated."],["Looking for someone to share a blanket with.","Looking for someone who drops things while cooking.","Looking for someone with a window on the street.","Looking for someone to do nothing with.","Looking for someone who leaves the last bite.","Looking for someone who doesn’t talk before noon.","Looking for someone brave, for the basement.","Looking for someone who snores in a different key.","Looking for someone with a garden. A sofa will do.","Looking for someone who looks away at the right moment.","Not looking for anyone. But go on.","Looking for the other slipper."],["Snores.","Takes the whole sofa.","Sheds on black. Only on black.","Gets up at five.","Watches you eat.","Never gives back the blanket.","Knows how to look sad.","Runs in dreams.","Has your sock.","Is jealous of your phone.","Cold nose, warm intentions.","Has opinions."]],"comma":", ","age":"{n}"},"de":{"hello":"{A} möchte dein Tier kennenlernen","helloSub":"Ein echtes Tier, geschickt von jemandem, den du kennst. Deins entscheidet.","yes":"{A} hat Ja gesagt!","yesSub":"Dein Tier hat jetzt etwas vor. Öffne die Karte und geh mit.","place":"bei Freunden zu Hause","warning":"Warnung:","open":"Mein Tier entscheidet","openYes":"Gute Nachricht öffnen","get":"Für den Knopf brauchst du die App. Such auf dem iPhone im App Store nach „Furst Date“.","note":"Diese Karte steckt nur in diesem Link. Nichts wird gespeichert, niemand wird gezählt.","badTitle":"Dieses Tier ist schon wieder weg","badText":"In diesem Link war eine Karte, aber ein Stück davon fehlt. Lass dir die Nachricht noch mal schicken und öffne den ganzen Link.","own":[["Schläft in der Mitte vom Bett.","Hat hier das Sagen. Das wurde besprochen.","Versteht jedes Wort und lässt sich nichts anmerken.","Hat einen Lieblingssessel. Früher war es deiner.","Kann Türen öffnen. Zumachen ist deine Sache.","Kommt, wenn man ruft. Falls es gerade passt.","Ist klein für einen Löwen.","Arbeitet als Wecker. Auch sonntags.","Hat beste Manieren, wenn jemand zuschaut.","Kennt das Geräusch jeder Schranktür.","War auf der Schule. Zwei Tage.","Schaut unschuldig. Übt das täglich."],["Hasst den Staubsauger.","Traut keinem Luftballon.","Hat einen alten Streit mit einer Laterne.","Findet Montage zu laut.","Trinkt nur aus deinem Glas.","Erträgt keine geschlossenen Türen.","Betritt niemals die dritte Stufe.","Nimmt Regenschirme persönlich.","Frisst alles, außer dem, was du gekauft hast.","Verlässt den Raum, wenn du singst.","Spricht nicht über das Bad.","Hält die Nachbarn für überschätzt."],["Sucht jemanden, der die Decke teilt.","Sucht jemanden, dem beim Kochen was runterfällt.","Sucht jemanden mit Fenster zur Straße.","Sucht jemanden zum Nichtstun.","Sucht jemanden, der den letzten Bissen übrig lässt.","Sucht jemanden, der morgens nicht redet.","Sucht jemand Mutiges, für den Keller.","Sucht jemanden, der in einer anderen Tonart schnarcht.","Sucht jemanden mit Garten. Ein Sofa geht auch.","Sucht jemanden, der im richtigen Moment wegschaut.","Sucht niemanden. Aber red ruhig weiter.","Sucht den anderen Pantoffel."],["Schnarcht.","Braucht das ganze Sofa.","Haart auf Schwarz. Nur auf Schwarz.","Steht um fünf auf.","Schaut dir beim Essen zu.","Gibt die Decke nie wieder her.","Weiß, wie man traurig schaut.","Rennt im Traum.","Hat deine Socke.","Ist eifersüchtig auf dein Handy.","Kalte Nase, warme Absichten.","Hat zu allem eine Meinung."]],"comma":", ","age":"{n}"},"fr":{"hello":"{A} aimerait rencontrer ton animal","helloSub":"Un vrai animal, envoyé par quelqu’un que tu connais. C’est le tien qui décide.","yes":"{A} a dit oui !","yesSub":"Ton animal a quelque chose de prévu. Ouvre la carte et accompagne-le.","place":"chez quelqu’un que tu connais","warning":"Attention :","open":"Mon animal décide","openYes":"Ouvrir la bonne nouvelle","get":"Le bouton a besoin de l’app. Cherche « Furst Date » dans l’App Store de ton iPhone.","note":"Cette carte n’existe que dans ce lien. Rien n’est enregistré, personne n’est compté.","badTitle":"Cet animal est déjà reparti","badText":"Il y avait une carte dans ce lien, mais il en manque un morceau. Demande qu’on te renvoie le message et ouvre le lien en entier.","own":[["Dort au milieu du lit.","Commande ici. On en a discuté.","Comprend chaque mot et n’en laisse rien paraître.","A un fauteuil préféré. Avant, c’était le tien.","Sait ouvrir les portes. Les fermer, c’est ton travail.","Vient quand on appelle. Si ça l’arrange.","Est de petite taille, pour un lion.","Sert de réveil. Le dimanche aussi.","A des manières parfaites quand on regarde.","Connaît le bruit de chaque placard.","A fait des études. Deux jours.","Prend l’air innocent. S’entraîne tous les jours."],["Déteste l’aspirateur.","Se méfie des ballons.","A un vieux différend avec un lampadaire.","Trouve les lundis trop bruyants.","Ne boit que dans ton verre.","Ne supporte pas les portes fermées.","Ne pose jamais la patte sur la troisième marche.","Prend les parapluies personnellement.","Mange de tout, sauf ce que tu as acheté.","Quitte la pièce quand tu chantes.","Refuse de parler du bain.","Trouve les voisins surestimés."],["Cherche quelqu’un avec qui partager une couverture.","Cherche quelqu’un qui fait tomber des choses en cuisinant.","Cherche quelqu’un avec fenêtre sur rue.","Cherche quelqu’un pour ne rien faire.","Cherche quelqu’un qui laisse la dernière bouchée.","Cherche quelqu’un qui ne parle pas avant midi.","Cherche quelqu’un de courageux, pour la cave.","Cherche quelqu’un qui ronfle dans une autre tonalité.","Cherche quelqu’un avec jardin. Un canapé suffira.","Cherche quelqu’un qui regarde ailleurs au bon moment.","Ne cherche personne. Mais continue.","Cherche l’autre pantoufle."],["Ronfle.","Prend tout le canapé.","Perd ses poils sur le noir. Uniquement sur le noir.","Se lève à cinq heures.","Te regarde manger.","Ne rend jamais la couverture.","Sait prendre l’air triste.","Court en rêvant.","A ta chaussette.","Jalouse ton téléphone.","Truffe froide, intentions chaleureuses.","A un avis sur tout."]],"comma":", ","age":"{n}"},"it":{"hello":"{A} vorrebbe conoscere il tuo animale","helloSub":"Un animale vero, mandato da qualcuno che conosci. Decide il tuo.","yes":"{A} ha detto sì!","yesSub":"Adesso il tuo animale ha un impegno. Apri la carta e accompagnalo.","place":"a casa di amici","warning":"Attenzione:","open":"Decide il mio animale","openYes":"Apri la bella notizia","get":"Per il pulsante serve l’app. Cerca «Furst Date» nell’App Store del tuo iPhone.","note":"Questa carta esiste solo in questo link. Non si salva niente, non si conta nessuno.","badTitle":"Questo animale se n’è già andato","badText":"In questo link c’era una carta, ma ne manca un pezzo. Fatti rimandare il messaggio e apri il link intero.","own":[["Dorme in mezzo al letto.","Qui comanda. Se n’è discusso.","Capisce ogni parola e non lo dà a vedere.","Ha una poltrona preferita. Prima era la tua.","Sa aprire le porte. Chiuderle tocca a te.","Arriva se chiami. Se gli va.","Per essere un leone è di taglia piccola.","Fa da sveglia. Anche la domenica.","Ha modi perfetti, se qualcuno guarda.","Riconosce ogni sportello dal rumore.","Ha studiato. Due giorni.","Fa la faccia innocente. Si allena ogni giorno."],["Odia l’aspirapolvere.","Non si fida dei palloncini.","Ha una vecchia lite con un lampione.","Trova i lunedì troppo rumorosi.","Beve solo dal tuo bicchiere.","Non sopporta le porte chiuse.","Non mette mai la zampa sul terzo gradino.","Con gli ombrelli è una questione personale.","Mangia tutto, tranne quello che hai comprato.","Esce dalla stanza quando canti.","Non intende parlare del bagnetto.","Trova i vicini sopravvalutati."],["Cerca qualcuno con cui dividere la coperta.","Cerca qualcuno a cui cade roba mentre cucina.","Cerca qualcuno con finestra sulla strada.","Cerca qualcuno per non fare niente.","Cerca qualcuno che lasci l’ultimo boccone.","Cerca qualcuno che non parli prima di mezzogiorno.","Cerca qualcuno di coraggioso, per la cantina.","Cerca qualcuno che russi in un’altra tonalità.","Cerca qualcuno con giardino. Va bene anche un divano.","Cerca qualcuno che si giri al momento giusto.","Non cerca nessuno. Ma continua pure.","Cerca l’altra ciabatta."],["Russa.","Occupa tutto il divano.","Perde pelo sul nero. Solo sul nero.","Si alza alle cinque.","Ti guarda mangiare.","Non restituisce la coperta.","Sa fare gli occhi tristi.","Corre nei sogni.","Il tuo calzino ce l’ha qui.","Ha qualcosa contro il tuo telefono.","Naso freddo, intenzioni calde.","Ha un parere su tutto."]],"comma":", ","age":"{n}"},"es":{"hello":"{A} quiere conocer a tu mascota","helloSub":"Una mascota de verdad, de alguien que conoces. Decide la tuya.","yes":"¡{A} dijo que sí!","yesSub":"Tu mascota ya tiene planes. Abre la tarjeta y acompáñala.","place":"en casa de alguien que conoces","warning":"Aviso:","open":"Que decida mi mascota","openYes":"Abrir la buena noticia","get":"El botón necesita la app. Busca «Furst Date» en el App Store de tu iPhone.","note":"Esta tarjeta solo existe en este enlace. No se guarda nada, no se cuenta a nadie.","badTitle":"Esta mascota ya se fue","badText":"En este enlace había una tarjeta, pero le falta un trozo. Pide que te reenvíen el mensaje y abre el enlace entero.","own":[["Duerme en el centro de la cama.","Aquí manda. Ya se ha hablado.","Entiende cada palabra y lo disimula.","Tiene un sillón favorito. Antes era el tuyo.","Sabe abrir puertas. Cerrarlas te toca a ti.","Viene si llamas. Si le viene bien.","Para ser un león, es talla pequeña.","Trabaja de despertador. También los domingos.","Tiene modales perfectos si alguien mira.","Conoce cada armario por el ruido.","Fue a la escuela. Dos días.","Pone cara de inocente. Practica a diario."],["Odia la aspiradora.","Desconfía de los globos.","Tiene un viejo pleito con una farola.","Los lunes le parecen demasiado ruidosos.","Solo bebe de tu vaso.","No soporta las puertas cerradas.","Nunca pisa el tercer escalón.","Con los paraguas tiene algo personal.","Come de todo, menos lo que has comprado.","Sale de la habitación cuando cantas.","Se niega a hablar del baño.","Cree que los vecinos están sobrevalorados."],["Busca a alguien con quien compartir manta.","Busca a alguien a quien se le caiga comida al cocinar.","Busca a alguien con ventana a la calle.","Busca a alguien para no hacer nada.","Busca a alguien que deje el último bocado.","Busca a alguien que no hable antes de mediodía.","Busca a alguien valiente, para el sótano.","Busca a alguien que ronque en otro tono.","Busca a alguien con jardín. También vale un sofá.","Busca a alguien que mire a otro lado en el momento justo.","No busca a nadie. Pero sigue, sigue.","Busca la otra pantufla."],["Ronca.","Ocupa todo el sofá.","Suelta pelo en lo negro. Solo en lo negro.","Se levanta a las cinco.","Te mira mientras comes.","No devuelve la manta.","Sabe poner cara de pena.","Corre en sueños.","Tiene tu calcetín.","Le tiene celos a tu teléfono.","Nariz fría, intenciones cálidas.","Opina de todo."]],"comma":", ","age":"{n}"},"pt-BR":{"hello":"{A} quer conhecer seu pet","helloSub":"Um pet de verdade, de alguém que você conhece. Quem decide é o seu.","yes":"{A} disse sim!","yesSub":"Seu pet agora tem compromisso. Abra o cartão e vá junto.","place":"na casa de gente amiga","warning":"Aviso:","open":"Meu pet decide","openYes":"Abrir a boa notícia","get":"O botão precisa do app. Procure “Furst Date” na App Store do seu iPhone.","note":"Este cartão só existe neste link. Nada é salvo, ninguém é contado.","badTitle":"Este pet já foi embora","badText":"Tinha um cartão neste link, mas falta um pedaço. Peça a mensagem de novo e abra o link inteiro.","own":[["Dorme no meio da cama.","Manda aqui. Já foi conversado.","Entende cada palavra e disfarça.","Tem uma poltrona favorita. Antes era sua.","Sabe abrir porta. Fechar é com você.","Vem quando chamam. Se for conveniente.","Pra um leão, é tamanho pequeno.","Trabalha de despertador. Domingo também.","Tem ótimos modos quando alguém olha.","Conhece cada armário pelo barulho.","Já estudou. Dois dias.","Faz cara de inocente. Treina todo dia."],["Odeia o aspirador.","Não confia em balões.","Tem uma briga antiga com um poste.","Acha segunda-feira barulhenta demais.","Só bebe no seu copo.","Não suporta porta fechada.","Nunca pisa no terceiro degrau.","Tem algo pessoal contra guarda-chuvas.","Come de tudo, menos o que você comprou.","Sai da sala quando você canta.","Não quer falar sobre o banho.","Acha os vizinhos superestimados."],["Procura alguém pra dividir o cobertor.","Procura alguém que derrube comida cozinhando.","Procura alguém com janela pra rua.","Procura alguém pra não fazer nada.","Procura alguém que deixe o último pedaço.","Procura alguém que não fale antes do meio-dia.","Procura alguém com coragem, pro porão.","Procura alguém que ronque em outro tom.","Procura alguém com quintal. Serve sofá.","Procura alguém que olhe pro outro lado na hora certa.","Não procura ninguém. Mas pode continuar.","Procura o outro pé do chinelo."],["Ronca.","Ocupa o sofá inteiro.","Solta pelo em roupa preta. Só na preta.","Acorda às cinco.","Encara você comendo.","Não devolve o cobertor.","Sabe fazer cara de triste.","Corre sonhando.","Está com a sua meia.","Tem ciúme do seu celular.","Nariz gelado, intenções calorosas.","Tem opinião sobre tudo."]],"comma":", ","age":"{n}"},"ja":{"hello":"{A}が、おうちの子に会いたいそうです","helloSub":"お友だちの家に本当にいる子です。決めるのは、おうちの子です。","yes":"{A}から、OKのお返事です！","yesSub":"おうちの子に予定が入りました。カードを開いて、いっしょに出かけましょう。","place":"お友だちの家","warning":"注意：","open":"うちの子に決めてもらう","openYes":"うれしい返事を開く","get":"ボタンを使うにはアプリが必要です。iPhoneのApp Storeで「Furst Date」を探してください。","note":"このカードは、このリンクの中にだけあります。どこにも保存されません。","badTitle":"この子は、もう帰ってしまいました","badText":"このリンクにはカードが入っていましたが、一部が欠けています。もう一度メッセージを送ってもらって、リンク全体を開いてください。","own":[["ベッドのまんなかで寝る。","この家の主。話し合いはすんでいる。","言葉はぜんぶわかる。顔には出さない。","お気に入りのいすがある。前はあなたのだった。","ドアを開けられる。閉めるのはあなた。","呼べば来る。都合がよければ。","ライオンにしては小さい。","目覚まし係。日曜も出勤。","だれかが見ていれば、とてもお行儀がいい。","戸棚の音をぜんぶ聞き分ける。","しつけ教室に通った。二日間。","とぼけた顔が得意。毎日練習している。"],["掃除機がきらい。","風船は信用しない。","ある電柱と昔からもめている。","月曜はうるさいと思う。","あなたのコップからしか飲まない。","閉まったドアが許せない。","階段の3段目は絶対にふまない。","かさとは、個人的に何かある。","あなたが買ってきたごはん以外は、何でも食べる。","あなたが歌うと部屋を出る。","お風呂の話はお断り。","おとなりは過大評価だと思う。"],["毛布を分けあえる方を募集。","料理中によく物を落とす方を募集。","通りに面した窓のある方を募集。","いっしょに何もしない方を募集。","最後のひと口を残してくれる方を募集。","午前中はしゃべらない方を募集。","物置についてきてくれる勇敢な方を募集。","ちがう音程でいびきをかく方を募集。","庭のある方を募集。ソファでも可。","ちょうどいいときに目をそらせる方を募集。","募集していない。でも、続けて。","スリッパのもう片方を募集。"],["いびきあり。","ソファは全面使用。","毛は黒い服につく。黒い服だけに。","5時に起きる。","食べているところを見てくる。","毛布は返さない。","悲しい顔ができる。","夢の中で走る。","あなたのくつ下を持っている。","スマホにやきもちをやく。","鼻は冷たい。心は温かい。","何にでも意見がある。"]],"comma":"　","age":"{n}歳"},"ko":{"hello":"{A} 등장! 우리 아이를 만나고 싶대요","helloSub":"친구네 집에 진짜로 사는 아이예요. 결정은 우리 아이가 해요.","yes":"{A}의 대답은 “좋아요!”","yesSub":"우리 아이에게 약속이 생겼어요. 카드를 열고 같이 나가 보세요.","place":"친구네 집","warning":"주의:","open":"우리 아이에게 물어보기","openYes":"좋은 소식 열기","get":"버튼을 쓰려면 앱이 필요해요. iPhone의 App Store에서 ‘Furst Date’를 찾아보세요.","note":"이 카드는 이 링크 안에만 있어요. 아무것도 저장하지 않아요.","badTitle":"이 아이는 벌써 돌아갔어요","badText":"이 링크에 카드가 있었는데 한 조각이 빠졌어요. 메시지를 다시 받아서 링크 전체를 열어 보세요.","own":[["침대 한가운데서 잠.","이 집의 책임자. 얘기는 끝났음.","말을 다 알아듣지만 티 내지 않음.","좋아하는 의자가 있음. 원래는 당신 거였음.","문을 열 줄 앎. 닫는 건 당신 몫.","부르면 옴. 마침 시간이 되면.","사자치고는 작은 편.","알람 시계로 근무 중. 일요일도.","누가 보고 있으면 아주 얌전함.","찬장 소리를 전부 구별함.","학교를 다녔음. 이틀.","시치미를 잘 뗌. 매일 연습함."],["청소기 싫어함.","풍선을 믿지 않음.","어떤 가로등과 오래된 사연이 있음.","월요일은 너무 시끄러움.","당신 컵으로만 물을 마심.","닫힌 문을 못 참음.","세 번째 계단은 절대 안 밟음.","우산에 개인적인 감정 있음.","당신이 사 온 것만 빼고 다 먹음.","당신이 노래하면 방을 나감.","목욕 얘기는 사절.","이웃집은 과대평가됐다고 생각함."],["담요 같이 덮을 분 구함.","요리하다 잘 흘리는 분 구함.","길가 쪽 창문 있는 분 구함.","같이 아무것도 안 할 분 구함.","마지막 한 입 남겨 주는 분 구함.","오전에는 말 안 거는 분 구함.","지하실에 같이 가 줄 용감한 분 구함.","다른 음으로 코 고는 분 구함.","마당 있는 분 구함. 소파도 됨.","알맞은 때에 눈 돌려 줄 분 구함.","아무도 안 구함. 그래도 계속 말해 보세요.","슬리퍼 다른 한 짝 구함."],["코를 고는 편.","소파 전부 사용함.","검은 옷에 털 묻힘. 검은 옷에만.","다섯 시에 일어남.","먹는 걸 쳐다봄.","담요는 안 돌려줌.","불쌍한 표정을 지을 줄 앎.","꿈에서 뜀.","당신 양말을 갖고 있음.","휴대폰을 질투함.","코는 차갑고 마음은 따뜻함.","모든 것에 의견 있음."]],"comma":", ","age":"{n}살"},"nl":{"hello":"{A} wil jouw dier graag ontmoeten","helloSub":"Een echt dier, gestuurd door iemand die je kent. Dat van jou beslist.","yes":"{A} heeft ja gezegd!","yesSub":"Je dier heeft nu plannen. Open de kaart en ga mee.","place":"bij iemand die je kent","warning":"Waarschuwing:","open":"Mijn dier beslist","openYes":"Open het goede nieuws","get":"Voor de knop heb je de app nodig. Zoek ‘Furst Date’ in de App Store op je iPhone.","note":"Deze kaart zit alleen in deze link. Er wordt niets bewaard en niemand geteld.","badTitle":"Dit dier is alweer weg","badText":"Er zat een kaart in deze link, maar er ontbreekt een stukje. Vraag om het bericht opnieuw en open de hele link.","own":[["Slaapt midden op het bed.","Is hier de baas. Dat is besproken.","Verstaat elk woord en laat niets merken.","Heeft een lievelingsstoel. Die was van jou.","Kan deuren openen. Dichtdoen is jouw werk.","Komt als je roept. Als het uitkomt.","Is klein voor een leeuw.","Werkt als wekker. Ook op zondag.","Heeft perfecte manieren als iemand kijkt.","Kent het geluid van elk keukenkastje.","Heeft op school gezeten. Twee dagen.","Kijkt onschuldig. Oefent dagelijks."],["Haat de stofzuiger.","Vertrouwt geen ballonnen.","Heeft een oude ruzie met een lantaarnpaal.","Vindt maandagen te luid.","Drinkt alleen uit jouw glas.","Kan niet tegen dichte deuren.","Stapt nooit op de derde traptrede.","Vat paraplu’s persoonlijk op.","Eet alles, behalve wat jij gekocht hebt.","Verlaat de kamer als jij zingt.","Wil het niet over het bad hebben.","Vindt de buren overschat."],["Zoekt iemand om een deken mee te delen.","Zoekt iemand die knoeit bij het koken.","Zoekt iemand met een raam aan de straat.","Zoekt iemand om samen niks te doen.","Zoekt iemand die het laatste hapje laat liggen.","Zoekt iemand die voor de middag niet praat.","Zoekt iemand met lef, voor de kelder.","Zoekt iemand die in een andere toonsoort snurkt.","Zoekt iemand met een tuin. Een bank mag ook.","Zoekt iemand die op het juiste moment wegkijkt.","Zoekt niemand. Maar ga vooral door.","Zoekt de andere pantoffel."],["Snurkt.","Heeft de hele bank nodig.","Verhaart op zwart. Alleen op zwart.","Staat om vijf uur op.","Kijkt hoe jij eet.","Geeft de deken nooit terug.","Weet hoe je zielig kijkt.","Rent in dromen.","Heeft jouw sok.","Is jaloers op je telefoon.","Koude neus, warme bedoelingen.","Heeft overal een mening over."]],"comma":", ","age":"{n}"},"sv":{"hello":"{A} vill gärna träffa ditt djur","helloSub":"Ett riktigt djur, skickat av någon du känner. Ditt djur bestämmer.","yes":"{A} sa ja!","yesSub":"Nu har ditt djur planer. Öppna kortet och följ med.","place":"hemma hos en vän","warning":"Varning:","open":"Mitt djur bestämmer","openYes":"Öppna den goda nyheten","get":"Knappen behöver appen. Sök efter ”Furst Date” i App Store på din iPhone.","note":"Det här kortet finns bara i den här länken. Inget sparas, ingen räknas.","badTitle":"Det här djuret har redan gått","badText":"Det fanns ett kort i den här länken, men en bit saknas. Be om meddelandet igen och öppna hela länken.","own":[["Sover mitt i sängen.","Bestämmer här. Det är diskuterat.","Förstår varje ord och låtsas inte om det.","Har en favoritfåtölj. Den var din förut.","Kan öppna dörrar. Att stänga är ditt jobb.","Kommer när man ropar. Om det passar.","Är liten för att vara lejon.","Jobbar som väckarklocka. Även söndagar.","Har perfekta manér när någon ser på.","Känner igen ljudet av varje skåp.","Har gått i skola. I två dagar.","Ser oskyldig ut. Övar dagligen."],["Hatar dammsugaren.","Litar inte på ballonger.","Har ett gammalt gräl med en lyktstolpe.","Tycker att måndagar är för högljudda.","Dricker bara ur ditt glas.","Tål inte stängda dörrar.","Trampar aldrig på tredje trappsteget.","Tar paraplyer personligt.","Äter allt utom det du köpte.","Lämnar rummet när du sjunger.","Vägrar diskutera badet.","Tycker att grannarna är överskattade."],["Söker någon att dela filt med.","Söker någon som tappar saker vid matlagning.","Söker någon med fönster mot gatan.","Söker någon att göra ingenting med.","Söker någon som lämnar sista biten.","Söker någon som inte pratar före tolv.","Söker någon modig, för källaren.","Söker någon som snarkar i en annan tonart.","Söker någon med trädgård. En soffa duger.","Söker någon som tittar bort i rätt ögonblick.","Söker ingen. Men fortsätt gärna.","Söker den andra toffeln."],["Snarkar.","Tar hela soffan.","Fäller på svart. Bara på svart.","Går upp klockan fem.","Tittar på när du äter.","Lämnar aldrig tillbaka filten.","Vet hur man ser ledsen ut.","Springer i drömmen.","Har din strumpa.","Är svartsjuk på din telefon.","Kall nos, varma avsikter.","Har åsikter."]],"comma":", ","age":"{n}"}};
+// The card of a real pet travels in the part of the address behind "#". Nothing of it reaches a server, nothing is stored.
+// The same checks as in the app (LogicLink.swift): only a complete, untouched card is shown, and only ever as plain text.
+const COATS = ["solid", "tabby", "ginger", "tuxedo", "calico", "tortie", "van", "points", "saddle", "patches", "merle", "spots", "tanPoints", "mask", "blaze", "cap", "brindle"];
+const TONES = ["#F5F1EA", "#EFE4D2", "#E8D3B0", "#D8B98C", "#BFA27C", "#D6A25C", "#DE9148", "#A8552B", "#BC7A40", "#855A3B", "#5A3A2A", "#BDBAB4", "#9A9084", "#7C8592", "#514E50", "#2A2728"];
+const EARS = ["upright", "folded", "tipped", "half", "floppy", "long", "bat", "rose", "odd"];
+const EYES = ["#9DB24A", "#E0B03A", "#CF7A2A", "#6FA9D6", "#A9853F", "#7A4524", "#46271A", "#E0B03A"];
+const NOSES = ["#E2A096", "#B56A58", "#6E4335", "#6B6468", "#2B2729"];
+const COLLARS = ["", "#C23B2E", "#DE7A2B", "#E3B33A", "#4E8A4E", "#2F8A8C", "#3C73B4", "#2B3D66", "#D8748F", "#8A5632", "#2C2A2C"];
+const CAT = { coats: [0, 1, 2, 3, 4, 5, 6, 7, 9], ears: [0, 1, 2] }, DOG = { coats: [0, 8, 9, 10, 11, 12, 13, 14, 15, 16], ears: [0, 3, 4, 5, 6, 7, 8] };
+
+function cleanName(s) {
+  if (!s || s !== s.trim() || /\s\s/.test(s) || /[^\S ]/.test(s) || /[<>&"\\{}|]/.test(s)) return false;
+  if (/[\p{Cc}\p{Cs}\p{Co}\p{Cn}\p{Zl}\p{Zp}]/u.test(s) || /\p{Cf}/u.test(s.replace(/\u200D/g, ""))) return false;
+  const n = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter().segment(s)].length : [...s].length;
+  return n <= 12 || (!(window.Intl && Intl.Segmenter) && n <= 48);
+}
+function unpack(s) {
+  if (typeof s !== "string" || !/^[A-Za-z0-9_-]{30,160}$/.test(s)) return null;
+  let o;
+  try { o = Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - s.length % 4) % 4)), c => c.charCodeAt(0)); } catch (e) { return null; }
+  if (o.length < 22 || o[0] !== 1 || o[1] > 7) return null;
+  let a = 17, b = 91;
+  for (let i = 0; i < o.length - 2; i++) { a = (a + o[i]) % 255; b = (b + a) % 255; }
+  if (o[o.length - 2] !== b || o[o.length - 1] !== a) return null;
+  const four = i => ((o[i] << 24) | (o[i + 1] << 16) | (o[i + 2] << 8) | o[i + 3]) >>> 0;
+  const p = { dog: !!(o[1] & 1), beard: !!(o[1] & 2), answer: !!(o[1] & 4), coat: o[2], base: o[3] >> 4, second: o[3] & 15, ears: o[4] >> 4, muzzle: o[4] >> 2 & 3, fur: o[4] & 3,
+    eyes: o[5] >> 4, nose: o[5] & 15, collar: o[6] >> 4, width: o[6] & 15, seed: o[7] << 8 | o[8], lines: [o[9], o[10], o[11], o[12]], age: o[13], id: four(14) };
+  let i = 18;
+  if (p.answer) { if (o.length < 26) return null; i = 22; }
+  const n = o[i];
+  if (!n || n > 48 || o.length !== i + 1 + n + 2) return null;
+  try { p.name = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(o.slice(i + 1, i + 1 + n)); } catch (e) { return null; }
+  const kind = p.dog ? DOG : CAT;
+  if (!kind.coats.includes(p.coat) || !kind.ears.includes(p.ears) || p.muzzle > 2 || p.fur > 2 || p.eyes > 7 || p.nose > 4 || p.collar > 10 || p.lines.some(x => x > 11) || p.age > 30 || !p.id || !cleanName(p.name)) return null;
+  return p;
+}
+
+// ---- small helpers for drawing
+
+const NS = "http://www.w3.org/2000/svg";
+function add(parent, tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+function dice(seed) { let t = (seed * 2654435761 + 12345) >>> 0; return () => { t = (t + 0x6D2B79F5) >>> 0; let x = Math.imul(t ^ t >>> 15, 1 | t); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+const f1 = x => Math.round(x * 10) / 10;
+/** Points along a soft line through q. */
+function curve(q, closed, step = 4) {
+  const n = q.length, v = i => closed ? q[(i + n) % n] : q[Math.max(0, Math.min(n - 1, i))], out = [];
+  for (let i = 0; i < (closed ? n : n - 1); i++) {
+    const [a, b, c, d] = [v(i - 1), v(i), v(i + 1), v(i + 2)], m = Math.max(3, Math.round(Math.hypot(c[0] - b[0], c[1] - b[1]) / step));
+    for (let k = 0; k < m; k++) { const t = k / m, t2 = t * t, t3 = t2 * t, g = j => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t2 + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t3); out.push([g(0), g(1)]); }
+  }
+  if (!closed) out.push(q[n - 1]);
+  return out;
+}
+const line = (pts, closed) => "M" + pts.map(p => f1(p[0]) + " " + f1(p[1])).join("L") + (closed ? "Z" : "");
+const soft = (q, closed = true) => line(curve(q, closed), closed);
+/** The same outline with tufts of fur that point outwards and down. kind 0 short, 1 long, 2 curly */
+function furry(q, kind, rnd, k = 1) {
+  const pts = curve(q, true, 2), gap = [5, 9, 13][kind], size = [4.2, 11, 7][kind] * k; let area = 0;
+  for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; area += a[0] * b[1] - b[0] * a[1]; }
+  const s = area > 0 ? 1 : -1, picked = []; let d = 0;
+  for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; if (!i || d >= gap) { picked.push([a, b]); d = 0; } d += Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  let out = "";
+  picked.forEach(([a, b], i) => {
+    const c = picked[(i + 1) % picked.length][0], dx = c[0] - a[0], dy = c[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = dy / l * s, ny = -dx / l * s, h = size * (0.45 + 0.75 * rnd()), mx = (a[0] + c[0]) / 2, my = (a[1] + c[1]) / 2;
+    if (!i) out = "M" + f1(a[0]) + " " + f1(a[1]);
+    if (kind === 2) out += `C${f1(a[0] + nx * h * 1.5)} ${f1(a[1] + ny * h * 1.5)} ${f1(c[0] + nx * h * 1.5)} ${f1(c[1] + ny * h * 1.5)} ${f1(c[0])} ${f1(c[1])}`;
+    else { const tx = mx + nx * h, ty = my + ny * h + h * 0.55; out += `Q${f1(mx + nx * h * 0.35)} ${f1(my + ny * h * 0.35)} ${f1(tx)} ${f1(ty)}Q${f1(mx + nx * h * 0.25 + dx * 0.2)} ${f1(my + ny * h * 0.25 + dy * 0.2)} ${f1(c[0])} ${f1(c[1])}`; }
+  });
+  return out + "Z";
+}
+const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return "#" + x.map((v, i) => Math.max(0, Math.min(255, Math.round(v + (y[i] - v) * t))).toString(16).padStart(2, "0")).join(""); };
+const lighter = (c, t) => mix(c, "#FFFFFF", t), darker = (c, t) => mix(c, "#1A0E10", t);
+const bright = c => { const [r, g, b] = rgb(c); return (r * 3 + g * 6 + b) / 2550; };
+let count = 0;
+function radial(defs, stops, cx = "42%", cy = "30%", r = "78%") { const id = "g" + ++count, g = add(defs, "radialGradient", { id, cx, cy, r }); stops.forEach(([o, c, a]) => add(g, "stop", { offset: o, "stop-color": c, "stop-opacity": a === undefined ? 1 : a })); return `url(#${id})`; }
+
+// ---- the animal: head and chest, 400 x 400
+
+function portrait(svg, p) {
+  const defs = add(svg, "defs", {}), rnd = dice(p.seed + 7), w = p.width / 15, cat = !p.dog, coat = COATS[p.coat], base = TONES[p.base], second = TONES[p.second], ear = EARS[p.ears], WHITE = "#F7F2EA";
+  const shade = add(defs, "filter", { id: "soft", x: "-20%", y: "-20%", width: "140%", height: "150%" }); add(shade, "feGaussianBlur", { stdDeviation: 7 });
+  const all = add(svg, "g", { transform: `rotate(${f1((rnd() - 0.5) * 7)} 200 330)` });
+  const cx = 200, hw = (cat ? 92 : 80) + w * 26, body = add(all, "g", {}), back = add(all, "g", {}), head = add(all, "g", {}), over = add(all, "g", {});
+  const paint = c => radial(defs, [[0, lighter(c, 0.26)], [0.55, c], [1, darker(c, 0.34)]]);
+  // Which tone goes where.
+  const pale = ["calico", "van", "patches"].includes(coat) || (coat === "spots"), ground = pale ? WHITE : base, mark = coat === "calico" || coat === "tortie" || coat === "points" || coat === "mask" || coat === "tanPoints" ? second : base;
+  const chest = ["tuxedo", "blaze", "cap", "calico", "van", "patches", "spots"].includes(coat) ? WHITE : coat === "tanPoints" ? base : ground;
+  const muzzleTone = ["tuxedo", "blaze", "cap", "saddle"].includes(coat) ? (coat === "saddle" ? lighter(base, 0.12) : WHITE) : coat === "mask" ? darker(second, 0.1) : coat === "tanPoints" ? second : coat === "points" ? mix(second, base, 0.25) : cat && (coat === "tabby" || coat === "ginger") ? lighter(base, 0.62) : lighter(ground, cat ? 0.34 : 0.22);
+  const earTone = coat === "points" || coat === "mask" ? darker(second, 0.08) : coat === "calico" ? [base, second][0] : pale ? base : coat === "tortie" ? base : base;
+
+  const hairs = (g, clip, box, n, tone, len, a) => {
+    const c = add(g, "g", { "clip-path": clip }), paths = ["", ""];
+    for (let i = 0; i < n; i++) { const x = box[0] + rnd() * box[2], y = box[1] + rnd() * box[3], dx = x - cx, dy = y - 235, d = Math.hypot(dx, dy) || 1, l = len * (0.6 + rnd() * 0.8), ux = dx / d, uy = dy / d + 0.35; paths[i % 2] += `M${f1(x)} ${f1(y)}q${f1(ux * l * 0.5 - uy * 1.5)} ${f1(uy * l * 0.5 + ux * 1.5)} ${f1(ux * l)} ${f1(uy * l)}`; }
+    add(c, "path", { d: paths[0], fill: "none", stroke: lighter(tone, 0.42), "stroke-width": 1.5, "stroke-linecap": "round", opacity: a }); add(c, "path", { d: paths[1], fill: "none", stroke: darker(tone, 0.38), "stroke-width": 1.4, "stroke-linecap": "round", opacity: a * 0.8 });
+  };
+  const clipOf = d => { const id = "c" + ++count; add(add(defs, "clipPath", { id }), "path", { d }); return `url(#${id})`; };
+
+  // Chest and shoulders
+  const sh = 74 + w * 22, bodyShape = furry([[cx - sh, 420], [cx - sh - 8, 360], [cx - sh + 22, 308], [cx - 40, 270], [cx + 40, 270], [cx + sh - 22, 308], [cx + sh + 8, 360], [cx + sh, 420]], p.fur, rnd, 1.1);
+  add(body, "path", { d: bodyShape, fill: paint(coat === "points" ? base : ["tuxedo", "blaze", "cap", "tanPoints", "saddle"].includes(coat) ? base : ground) });
+  const bodyClip = clipOf(bodyShape), bib = add(body, "g", { "clip-path": bodyClip });
+  if (["tuxedo", "blaze", "cap"].includes(coat)) add(bib, "path", { d: furry([[cx - 44, 262], [cx + 44, 262], [cx + 52, 330], [cx + 30, 392], [cx, 416], [cx - 30, 392], [cx - 52, 330]], 1, rnd, 0.8), fill: paint(WHITE) });
+  else add(bib, "path", { d: furry([[cx - 40, 262], [cx + 40, 262], [cx + 44, 330], [cx, 420], [cx - 44, 330]], 1, rnd, 0.7), fill: lighter(chest, 0.3), opacity: 0.55 });
+  if (coat === "spots" || coat === "calico" || coat === "patches" || coat === "van") for (let i = 0; i < (coat === "spots" ? 14 : 2); i++) { const x = coat === "spots" ? cx - 90 + rnd() * 180 : cx + (i ? 62 : -66), y = coat === "spots" ? 300 + rnd() * 100 : 350 + rnd() * 30, s = coat === "spots" ? 6 + rnd() * 7 : 34; add(bib, "path", { d: furry([[x - s, y], [x - s * 0.3, y - s * 0.9], [x + s, y - s * 0.3], [x + s * 0.7, y + s * 0.8], [x - s * 0.4, y + s]], 0, rnd, 0.7), fill: i ? mark : base, opacity: 0.95 }); }
+  hairs(body, bodyClip, [cx - 105, 270, 210, 140], 150, chest, 16, 0.4);
+  add(body, "ellipse", { cx, cy: 292, rx: hw * 0.8, ry: 26, fill: "#1A0E10", opacity: 0.35, filter: "url(#soft)" });
+
+  // Collar
+  if (p.collar) {
+    const c = COLLARS[p.collar], y = cat ? 296 : 306, r = 58 + w * 12;
+    add(body, "path", { d: `M${cx - r} ${y - 12}Q${cx} ${y + 34} ${cx + r} ${y - 12}`, fill: "none", stroke: darker(c, 0.35), "stroke-width": 17, "stroke-linecap": "round" });
+    add(body, "path", { d: `M${cx - r} ${y - 14}Q${cx} ${y + 31} ${cx + r} ${y - 14}`, fill: "none", stroke: c, "stroke-width": 12, "stroke-linecap": "round" });
+    add(body, "circle", { cx, cy: y + 24, r: 11.5, fill: radial(defs, [[0, "#FFF0BC"], [0.6, "#D9A441"], [1, "#8A5A18"]]) }); add(body, "path", { d: `M${cx - 7} ${y + 26}h14M${cx} ${y + 27}v6`, stroke: "#6B4210", "stroke-width": 2, "stroke-linecap": "round", fill: "none" });
+  }
+
+  // Ears
+  const inner = mix("#E9A79C", earTone, 0.25), top = cat ? 122 : 118;
+  const drawEar = (side, kind) => {
+    const X = x => cx + side * x, g = kind === "floppy" || kind === "long" || kind === "rose" ? over : back, tone = coat === "calico" && side > 0 ? second : (coat === "patches" && side > 0 && !cat) ? WHITE : earTone;
+    let q, i = null, tip = null;
+    if (kind === "upright" && cat || kind === "tipped") { q = [[X(26), top + 14], [X(46), 66], [X(82), 14], [X(96), 60], [X(hw + 2), 168]]; i = [[X(42), top], [X(56), 74], [X(80), 38], [X(88), 76], [X(90), 140]]; if (kind === "tipped" && side < 0) { q = [[X(26), top + 14], [X(46), 66], [X(66), 36], [X(90), 40], [X(96), 70], [X(hw + 2), 168]]; i = [[X(42), top], [X(56), 78], [X(68), 56], [X(84), 58], [X(90), 140]]; } }
+    else if (kind === "folded") { q = [[X(34), top + 6], [X(58), 80], [X(98), 92], [X(108), 128], [X(82), 122], [X(60), 132]]; }
+    else if (kind === "upright") { q = [[X(22), 132], [X(40), 66], [X(70), 14], [X(90), 62], [X(hw + 4), 170]]; i = [[X(40), 122], [X(52), 74], [X(70), 40], [X(82), 78], [X(86), 146]]; }
+    else if (kind === "bat") { q = [[X(20), 128], [X(26), 60], [X(58), 12], [X(92), 24], [X(100), 84], [X(hw + 2), 168]]; i = [[X(36), 118], [X(40), 64], [X(62), 32], [X(84), 42], [X(88), 92], [X(84), 142]]; }
+    else if (kind === "half") { q = [[X(24), 130], [X(40), 74], [X(66), 40], [X(92), 60], [X(hw + 2), 168]]; tip = [[X(48), 58], [X(68), 36], [X(100), 62], [X(110), 104], [X(84), 92]]; }
+    else if (kind === "rose") { q = [[X(38), 116], [X(66), 84], [X(100), 92], [X(118), 128], [X(98), 142], [X(74), 126]]; }
+    else if (kind === "floppy") { q = [[X(34), 104], [X(66), 78], [X(104), 96], [X(126), 160], [X(122), 226], [X(98), 240], [X(80), 196], [X(66), 140]]; }
+    else { q = [[X(38), 112], [X(70), 88], [X(106), 112], [X(130), 190], [X(136), 280], [X(112), 312], [X(86), 272], [X(74), 180]]; }
+    const d = furry(q, p.fur === 2 ? 2 : p.fur, rnd, 0.85);
+    add(g, "path", { d, fill: "#1A0E10", opacity: 0.25, transform: "translate(0 5)", filter: "url(#soft)" }); add(g, "path", { d, fill: paint(tone) });
+    if (i) { add(g, "path", { d: soft(i), fill: radial(defs, [[0, lighter(inner, 0.25)], [1, darker(inner, 0.3)]], "50%", "70%") }); let t = ""; for (let k = 0; k < 9; k++) { const x = X(38 + k * 5), y = 146 - k * 1.5; t += `M${f1(x)} ${y}q${f1(side * 3)} -24 ${f1(side * (10 + rnd() * 16))} ${f1(-46 - rnd() * 26)}`; } add(g, "path", { d: t, fill: "none", stroke: lighter(tone, 0.62), "stroke-width": 2, "stroke-linecap": "round", opacity: 0.8 }); }
+    hairs(g, clipOf(d), [Math.min(X(20), X(130)), 10, 110, 300], kind === "long" ? 90 : 46, tone, 13, 0.45);
+    if (tip) { const dt = furry(tip, p.fur, rnd, 0.7); add(g, "path", { d: dt, fill: "#1A0E10", opacity: 0.3, transform: "translate(0 5)", filter: "url(#soft)" }); add(g, "path", { d: dt, fill: paint(darker(tone, 0.08)) }); }
+  };
+  if (ear === "odd") { drawEar(-1, "upright"); drawEar(1, "half"); } else { drawEar(-1, ear); drawEar(1, ear); }
+
+  // Head
+  const long = p.muzzle, headShape = cat
+    ? [[cx, 100], [cx - 48, 104], [cx - hw + 14, 138], [cx - hw, 190], [cx - hw + 12, 240], [cx - 56, 282], [cx, 298], [cx + 56, 282], [cx + hw - 12, 240], [cx + hw, 190], [cx + hw - 14, 138], [cx + 48, 104]]
+    : [[cx, 92], [cx - 44, 98], [cx - hw + 10, 130], [cx - hw, 180], [cx - hw + 12, 226], [cx - 54, 262 + long * 9], [cx, 288 + long * 12], [cx + 54, 262 + long * 9], [cx + hw - 12, 226], [cx + hw, 180], [cx + hw - 10, 130], [cx + 44, 98]];
+  const headD = furry(headShape, p.fur, rnd), clip = clipOf(headD);
+  add(head, "path", { d: headD, fill: paint(ground) });
+  const m = add(head, "g", { "clip-path": clip }), blot = (q, c, k = 0, a = 1) => add(m, "path", { d: furry(q, k, rnd, 0.9), fill: c, opacity: a });
+
+  // Marks
+  const stripe = darker(base, 0.52), bars = (c, a) => {
+    let t = "";
+    for (const [x, y, l, b] of [[-26, 104, 46, 4], [-9, 98, 54, 1], [9, 98, 54, -1], [26, 104, 46, -4]]) t += `M${cx + x} ${y}q${b} ${l / 2} ${x * -0.12 + b * 0.5} ${l}`;
+    for (const s of [-1, 1]) for (const [y, l, b] of [[186, 44, 10], [212, 40, 14], [238, 34, 16]]) t += `M${cx + s * (hw + 4)} ${y}q${-s * l * 0.55} ${b * 0.2} ${-s * l} ${b}`;
+    add(m, "path", { d: t, fill: "none", stroke: c, "stroke-width": 8.5, "stroke-linecap": "round", opacity: a });
+  };
+  if (cat && (coat === "tabby" || coat === "ginger")) bars(stripe, coat === "tabby" ? 0.72 : 0.5);
+  if (coat === "brindle") { let t = ""; for (let i = 0; i < 15; i++) { const y = 98 + i * 13; t += `M${cx - hw} ${y + rnd() * 8}q${hw * 0.6} ${10 + rnd() * 16} ${hw * 0.92} ${rnd() * 10}M${cx + hw} ${y + rnd() * 8}q${-hw * 0.6} ${10 + rnd() * 16} ${-hw * 0.92} ${rnd() * 10}`; } add(m, "path", { d: t, fill: "none", stroke: darker(base, 0.62), "stroke-width": 5, "stroke-linecap": "round", opacity: 0.55 }); }
+  if (coat === "tuxedo") blot([[cx, 176], [cx + 24, 214], [cx + 62, 250], [cx + 40, 306], [cx - 40, 306], [cx - 62, 250], [cx - 24, 214]], WHITE);
+  if (coat === "calico") { blot([[cx - 130, 70], [cx - 14, 84], [cx - 22, 160], [cx - 62, 214], [cx - 130, 220]], base, 1); blot([[cx + 4, 80], [cx + 130, 70], [cx + 130, 210], [cx + 76, 214], [cx + 34, 150]], second, 1); }
+  if (coat === "tortie") for (const [x, y, s] of [[-56, 128, 32], [20, 112, 26], [66, 178, 34], [-72, 222, 26], [22, 236, 30], [-20, 176, 18]]) blot([[cx + x - s, y], [cx + x - s * 0.2, y - s * (0.7 + rnd() * 0.4)], [cx + x + s, y - s * 0.2], [cx + x + s * 0.5, y + s * 0.8], [cx + x - s * 0.6, y + s * 0.7]], second, 1, 0.92);
+  if (coat === "van") { blot([[cx - 130, 60], [cx - 8, 86], [cx - 26, 140], [cx - 74, 172], [cx - 130, 176]], base, 1); blot([[cx + 130, 60], [cx + 8, 86], [cx + 26, 140], [cx + 74, 172], [cx + 130, 176]], base, 1); }
+  if (coat === "patches") { blot([[cx - 130, 60], [cx - 10, 84], [cx - 20, 150], [cx - 40, 216], [cx - 100, 236], [cx - 130, 200]], base, 1); if (cat || rnd() < 0.5) blot([[cx + 130, 60], [cx + 34, 92], [cx + 50, 138], [cx + 92, 152], [cx + 130, 150]], base, 1); }
+  if (coat === "points") add(m, "path", { d: furry([[cx, 134], [cx + 54, 168], [cx + 66, 228], [cx + 40, 292], [cx - 40, 292], [cx - 66, 228], [cx - 54, 168]], 1, rnd), fill: radial(defs, [[0, second], [0.6, second, 0.85], [1, second, 0]], "50%", "55%", "56%") });
+  if (coat === "mask") add(m, "path", { d: furry([[cx, 172], [cx + 56, 176], [cx + 66, 236], [cx + 44, 310], [cx - 44, 310], [cx - 66, 236], [cx - 56, 176]], 1, rnd), fill: radial(defs, [[0, second], [0.65, second, 0.92], [1, second, 0]], "50%", "60%", "58%") });
+  if (coat === "saddle") blot([[cx - 140, 60], [cx + 140, 60], [cx + 120, 150], [cx + 52, 128], [cx, 150], [cx - 52, 128], [cx - 120, 150]], darker(base, 0.62), 1, 0.88);
+  if (coat === "blaze") blot([[cx - 9, 80], [cx + 9, 80], [cx + 16, 170], [cx + 50, 220], [cx + 46, 320], [cx - 46, 320], [cx - 50, 220], [cx - 16, 170]], WHITE, 0);
+  if (coat === "cap") blot([[cx, 158], [cx + 30, 132], [cx + 72, 152], [cx + 96, 214], [cx + 60, 320], [cx - 60, 320], [cx - 96, 214], [cx - 72, 152], [cx - 30, 132]], WHITE, 0);
+  if (coat === "tanPoints") { for (const s of [-1, 1]) { blot([[cx + s * 40 - 13, 148], [cx + s * 40, 138], [cx + s * 40 + 13, 148], [cx + s * 40, 158]], second); blot([[cx + s * 44, 224], [cx + s * 92, 214], [cx + s * 84, 262], [cx + s * 44, 290]], second); } }
+  if (coat === "merle") for (let i = 0; i < 26; i++) { const x = cx - hw + rnd() * 2 * hw, y = 96 + rnd() * 180, s = 5 + rnd() * 15; blot([[x - s, y], [x, y - s * 0.7], [x + s, y - s * 0.1], [x + s * 0.4, y + s * 0.6], [x - s * 0.5, y + s * 0.7]], darker(base, 0.55), 0, 0.7); }
+  if (coat === "spots") for (let i = 0; i < 17; i++) { const x = cx - hw + rnd() * 2 * hw, y = 98 + rnd() * 170, s = 4 + rnd() * 8; if (Math.abs(x - cx) < 20 && y > 180) continue; blot([[x - s, y], [x, y - s], [x + s, y], [x, y + s]], base, 0, 0.95); }
+  hairs(head, clip, [cx - hw, 94, 2 * hw, 200], p.fur === 0 ? 210 : 260, ground, p.fur === 1 ? 19 : 11, 0.34);
+
+  // Eyes
+  const ey = cat ? 190 : 184, ex = cat ? 45 + w * 5 : 41 + w * 5, e = cat ? 23 : 18.5;
+  for (const s of [-1, 1]) {
+    const x = cx + s * ex, iris = p.eyes === 7 && s > 0 ? "#6FA9D6" : EYES[p.eyes];
+    const lid = cat ? [[x - s * e * 1.16, ey + 10], [x - s * e * 0.42, ey - e * 0.72], [x + s * e * 0.56, ey - e * 0.92], [x + s * e * 1.22, ey - e * 0.36], [x + s * e * 0.62, ey + e * 0.74], [x - s * e * 0.36, ey + e * 0.84]] : [[x - s * e * 1.1, ey + 5], [x - s * e * 0.4, ey - e * 0.86], [x + s * e * 0.5, ey - e * 0.88], [x + s * e * 1.12, ey + 1], [x + s * e * 0.5, ey + e * 0.84], [x - s * e * 0.4, ey + e * 0.86]];
+    add(head, "path", { d: soft(lid), fill: "#1D1113", stroke: "#1D1113", "stroke-width": 5, "stroke-linejoin": "round" });
+    const c = clipOf(soft(lid)), g = add(head, "g", { "clip-path": c });
+    add(g, "circle", { cx: x, cy: ey, r: e * 1.12, fill: radial(defs, [[0, lighter(iris, 0.3)], [0.6, iris], [1, darker(iris, 0.5)]], "50%", "66%", "62%") });
+    add(g, cat ? "ellipse" : "circle", cat ? { cx: x, cy: ey, rx: e * 0.40, ry: e * 0.92, fill: "#120A0C" } : { cx: x, cy: ey, r: e * 0.62, fill: "#120A0C" });
+    add(g, "path", { d: `M${x - e * 1.3} ${ey - e * 0.95}h${e * 2.6}v${e * 0.5}q${-e * 1.3} ${-e * 0.35} ${-e * 2.6} 0Z`, fill: "#120A0C", opacity: 0.4 });
+    add(head, "circle", { cx: x - e * 0.3, cy: ey - e * 0.36, r: e * 0.24, fill: "#FFFFFF" }); add(head, "circle", { cx: x + e * 0.3, cy: ey + e * 0.4, r: e * 0.11, fill: "#FFFFFF", opacity: 0.75 });
+  }
+
+  // Muzzle, nose, mouth
+  const dark = bright(muzzleTone) < 0.4 ? lighter(muzzleTone, 0.32) : "#4A2A24", nose = NOSES[p.nose];
+  if (cat) {
+    for (const s of [-1, 1]) add(head, "path", { d: furry([[cx + s * 2, 232], [cx + s * 26, 226], [cx + s * 44, 244], [cx + s * 34, 266], [cx + s * 6, 268]], 0, rnd, 0.8), fill: radial(defs, [[0, lighter(muzzleTone, 0.3)], [1, muzzleTone]]) });
+    add(head, "path", { d: furry([[cx - 16, 264], [cx + 16, 264], [cx + 13, 284], [cx - 13, 284]], 0, rnd, 0.6), fill: lighter(muzzleTone, 0.12) });
+    add(head, "path", { d: soft([[cx - 13, 222], [cx, 219], [cx + 13, 222], [cx + 7, 233], [cx, 238], [cx - 7, 233]]), fill: radial(defs, [[0, lighter(nose, 0.35)], [1, nose]]), stroke: darker(nose, 0.35), "stroke-width": 1.4 });
+    add(head, "path", { d: `M${cx} 238v9M${cx} 247q-9 13 -23 7M${cx} 247q9 13 23 7`, fill: "none", stroke: dark, "stroke-width": 2.8, "stroke-linecap": "round" });
+    let t = ""; for (const s of [-1, 1]) for (const [y, l, b] of [[240, 92, -20], [248, 98, 0], [256, 88, 18]]) t += `M${cx + s * 30} ${y}q${s * l * 0.5} ${b - 9} ${s * l} ${b + 7}`;
+    add(over, "path", { d: t, fill: "none", stroke: "#3A1420", "stroke-width": 3, "stroke-linecap": "round", opacity: 0.16, transform: "translate(0 2)" }); add(over, "path", { d: t, fill: "none", stroke: "#FFFFFF", "stroke-width": 2, "stroke-linecap": "round", opacity: 0.95 });
+  } else {
+    const my = 226 + long * 9, mw = [50, 44, 40][long], mh = [32, 38, 46][long], ny = my - [8, 8, 6][long];
+    add(head, "path", { d: `M${cx - 24} ${my + mh * 0.5}q24 ${mh * 1.05} 48 0Z`, fill: "#5E1A22" }); add(head, "path", { d: soft([[cx - 13, my + mh * 0.66], [cx + 13, my + mh * 0.66], [cx + 15, my + mh * 0.66 + 26], [cx, my + mh * 0.66 + 38], [cx - 15, my + mh * 0.66 + 26]]), fill: radial(defs, [[0, "#F6A7A8"], [1, "#D66F78"]]) });
+    add(head, "path", { d: `M${cx} ${my + mh * 0.75}v24`, stroke: "#C05E68", "stroke-width": 2.4, "stroke-linecap": "round" });
+    add(head, "path", { d: furry([[cx, my - mh * 0.92], [cx + mw * 0.66, my - mh * 0.5], [cx + mw, my + mh * 0.18], [cx + mw * 0.6, my + mh * 0.72], [cx + 6, my + mh * 0.66], [cx - 6, my + mh * 0.66], [cx - mw * 0.6, my + mh * 0.72], [cx - mw, my + mh * 0.18], [cx - mw * 0.66, my - mh * 0.5]], p.beard ? 1 : 0, rnd, p.beard ? 1.3 : 0.8), fill: radial(defs, [[0, lighter(muzzleTone, 0.28)], [0.7, muzzleTone], [1, darker(muzzleTone, 0.16)]], "46%", "30%") });
+    if (p.beard) { let t = ""; for (let i = 0; i < 26; i++) { const x = cx - mw + i * mw * 2 / 25; t += `M${f1(x)} ${f1(my + 6 + rnd() * 10)}q${f1((x - cx) * 0.12)} 18 ${f1((x - cx) * 0.3)} ${f1(34 + rnd() * 16)}`; } add(head, "path", { d: t, fill: "none", stroke: lighter(muzzleTone, 0.35), "stroke-width": 3, "stroke-linecap": "round", opacity: 0.9 }); }
+    add(head, "path", { d: `M${cx} ${ny + 14}v${mh * 0.42}M${cx} ${ny + 14 + mh * 0.42}q-12 15 -${mw * 0.7} 5M${cx} ${ny + 14 + mh * 0.42}q12 15 ${mw * 0.7} 5`, fill: "none", stroke: dark, "stroke-width": 3, "stroke-linecap": "round" });
+    add(head, "path", { d: soft([[cx - 21, ny - 8], [cx - 9, ny - 15], [cx + 9, ny - 15], [cx + 21, ny - 8], [cx + 15, ny + 8], [cx, ny + 15], [cx - 15, ny + 8]]), fill: radial(defs, [[0, lighter(nose, 0.4)], [0.5, nose], [1, darker(nose, 0.4)]], "40%", "18%", "80%") });
+    for (const s of [-1, 1]) add(head, "ellipse", { cx: cx + s * 9.5, cy: ny + 1, rx: 4.4, ry: 3.2, fill: "#0E0709", opacity: 0.75 });
+    add(head, "ellipse", { cx: cx - 5, cy: ny - 9, rx: 8, ry: 2.6, fill: "#FFFFFF", opacity: 0.45 });
+  }
+}
+
+// ---- lace, frame and page
+
+function lace(w, h, r) {
+  const q = { x0: r, y0: r, x1: w - r, y1: h - r }, c = r * 0.55, k = r * 1.32, nx = Math.max(3, Math.round((q.x1 - q.x0 - 2 * c) / (r * 1.9))), ny = Math.max(3, Math.round((q.y1 - q.y0 - 2 * c) / (r * 1.9))), sx = (q.x1 - q.x0 - 2 * c) / nx, sy = (q.y1 - q.y0 - 2 * c) / ny, C = (...a) => "C" + a.map(f1).join(" ");
+  let d = "M" + f1(q.x0 + c) + " " + f1(q.y0);
+  for (let i = 0; i < nx; i++) { const x = q.x0 + c + i * sx; d += C(x, q.y0 - k, x + sx, q.y0 - k, x + sx, q.y0); }
+  d += C(q.x1 - c + 2, q.y0 - k, q.x1 + k, q.y0 + c - 2, q.x1, q.y0 + c);
+  for (let i = 0; i < ny; i++) { const y = q.y0 + c + i * sy; d += C(q.x1 + k, y, q.x1 + k, y + sy, q.x1, y + sy); }
+  d += C(q.x1 + k, q.y1 - c + 2, q.x1 - c + 2, q.y1 + k, q.x1 - c, q.y1);
+  for (let i = 0; i < nx; i++) { const x = q.x1 - c - i * sx; d += C(x, q.y1 + k, x - sx, q.y1 + k, x - sx, q.y1); }
+  d += C(q.x0 + c - 2, q.y1 + k, q.x0 - k, q.y1 - c + 2, q.x0, q.y1 - c);
+  for (let i = 0; i < ny; i++) { const y = q.y1 - c - i * sy; d += C(q.x0 - k, y, q.x0 - k, y - sy, q.x0, y - sy); }
+  d += C(q.x0 - k, q.y0 + c - 2, q.x0 + c - 2, q.y0 - k, q.x0 + c, q.y0) + "Z";
+  const dot = (x, y, s) => { d += `M${f1(x - s)} ${f1(y)}a${f1(s)} ${f1(s)} 0 1 0 ${f1(2 * s)} 0a${f1(s)} ${f1(s)} 0 1 0 ${f1(-2 * s)} 0Z`; };
+  for (let i = 0; i < nx; i++) { const x = q.x0 + c + (i + 0.5) * sx; dot(x, q.y0 - r * 0.1, r * 0.3); dot(x, q.y1 + r * 0.1, r * 0.3); if (i) { dot(x - sx / 2, q.y0 + r * 0.72, r * 0.17); dot(x - sx / 2, q.y1 - r * 0.72, r * 0.17); } }
+  for (let i = 0; i < ny; i++) { const y = q.y0 + c + (i + 0.5) * sy; dot(q.x0 - r * 0.1, y, r * 0.3); dot(q.x1 + r * 0.1, y, r * 0.3); if (i) { dot(q.x0 + r * 0.72, y - sy / 2, r * 0.17); dot(q.x1 - r * 0.72, y - sy / 2, r * 0.17); } }
+  return d;
+}
+const PRINT = "M50 12C72 4 98 14 99 42C100 64 80 72 66 82C58 87 57 95 50 95C43 95 42 87 34 82C20 72 0 64 1 42C2 14 28 4 50 12ZM11 48C12 32 30 30 35 44C39 54 35 63 27 62C21 61 24 53 21 52C16 52 11 54 11 48ZM89 48C88 32 70 30 65 44C61 54 65 63 73 62C79 61 76 53 79 52C84 52 89 54 89 48ZM48.8 55H51.2V91H48.8Z";
+const FISH = "M2 26C16 1 52 -1 72 21C80 17 88 8 98 3C90 18 90 34 98 48C88 43 80 34 72 30C52 51 16 50 2 26ZM17 19A3.2 3.2 0 1 0 23.4 19A3.2 3.2 0 1 0 17 19Z", BONE = "M22 14H78V34H22ZM2 12A11 11 0 1 1 24 12A11 11 0 1 1 2 12ZM2 36A11 11 0 1 1 24 36A11 11 0 1 1 2 36ZM76 12A11 11 0 1 1 98 12A11 11 0 1 1 76 12ZM76 36A11 11 0 1 1 98 36A11 11 0 1 1 76 36Z";
+const STUDIO = [["#7FB7AE", "#2E6F6A"], ["#F0C27B", "#B97A32"], ["#C98BA0", "#7C3B57"], ["#9FB3CF", "#4A6288"], ["#B9BE86", "#6C7440"], ["#E5A08A", "#A44F42"], ["#A79BC4", "#5B4B80"], ["#D9C6A5", "#94744B"]];
+
+function language() {
+  for (const l of navigator.languages || [navigator.language || "en"]) { const s = String(l).toLowerCase(); if (s.startsWith("pt")) return "pt-BR"; const k = s.split("-")[0]; if (TEXT[k]) return k; }
+  return "en";
+}
+const $ = id => document.getElementById(id);
+function show() {
+  const lang = language(), t = TEXT[lang], say = (s, name) => s.replace("{A}", () => name || "");
+  document.documentElement.lang = lang; count = 0;
+  let code = location.hash.slice(1); if (code.length > 400) code = "";
+  const p = unpack(code);
+  $("bad").hidden = !!p; $("good").hidden = !p; for (const k of ["get", "note"]) { $(k).textContent = t[k]; $(k).hidden = !p; }
+  if (!p) { $("badTitle").textContent = t.badTitle; $("badText").textContent = t.badText; tail(); return; }
+  $("title").textContent = say(p.answer ? t.yes : t.hello, p.name); $("sub").textContent = p.answer ? t.yesSub : t.helloSub;
+  $("name").textContent = p.name + t.comma + say(t.age.replace("{n}", () => String(p.age))); $("place").textContent = t.place;
+  const lines = $("lines"); lines.textContent = "";
+  for (let i = 0; i < 3; i++) { const e = document.createElement("p"); e.textContent = t.own[i][p.lines[i]]; lines.appendChild(e); }
+  $("warnWord").textContent = t.warning; $("warnText").textContent = t.own[3][p.lines[3]];
+  const go = $("open"); go.textContent = p.answer ? t.openYes : t.open; go.setAttribute("href", "furstdate://meet#" + code);
+  for (const e of document.querySelectorAll(".treat path")) e.setAttribute("d", p.dog ? BONE : FISH);
+  const svg = $("pet"), tone = STUDIO[p.seed % 8]; svg.textContent = ""; svg.setAttribute("aria-label", p.name);
+  const defs = add(svg, "defs", {}), id = "oval"; add(add(defs, "clipPath", { id }), "ellipse", { cx: 200, cy: 200, rx: 180, ry: 194 });
+  const g = add(svg, "g", { "clip-path": "url(#oval)" });
+  add(g, "rect", { width: 400, height: 400, fill: tone[0] }); let bars = ""; for (let i = 0; i < 14; i++) bars += `M${i * 30} 0h13v400h-13Z`; add(g, "path", { d: bars, fill: "#FFFFFF", opacity: 0.13 });
+  add(g, "rect", { width: 400, height: 400, fill: radial(defs, [[0, "#FFFFFF", 0.42], [0.45, tone[1], 0], [1, tone[1], 0.9]], "50%", "42%", "72%") });
+  portrait(add(g, "g", { transform: "translate(200 212) scale(0.98) translate(-200 -205)" }), p);
+  const gold = add(defs, "linearGradient", { id: "gold", x1: 0, y1: 0, x2: 1, y2: 1 }); [["0", "#F3D98F"], ["0.3", "#B9822F"], ["0.55", "#F0D088"], ["0.8", "#9C6A24"], ["1", "#E3BD66"]].forEach(([o, c]) => add(gold, "stop", { offset: o, "stop-color": c }));
+  add(svg, "ellipse", { cx: 200, cy: 200, rx: 180, ry: 194, fill: "none", stroke: "url(#gold)", "stroke-width": 9 });
+  frame();
+}
+/** A link without a pet: the studio is empty, only the end of a tail is still in the picture. */
+function tail() {
+  const g = $("tail"), rnd = dice(5); g.textContent = "";
+  const middle = curve([[420, 318], [352, 322], [300, 300], [282, 250], [300, 205], [322, 178]], false, 9), l = [], r = [];
+  middle.forEach((a, i) => { const b = middle[Math.min(i + 1, middle.length - 1)], c = middle[Math.max(i - 1, 0)], dx = b[0] - c[0], dy = b[1] - c[1], d = Math.hypot(dx, dy) || 1, w = 21 * Math.min(1, 0.45 + (middle.length - 1 - i) / 7); l.push([a[0] + dy / d * w, a[1] - dx / d * w]); r.unshift([a[0] - dy / d * w, a[1] + dx / d * w]); });
+  const d = furry([...l.filter((_, i) => i % 3 === 0), l[l.length - 1], ...r.filter((_, i) => i % 3 === 0)], 1, rnd, 0.7);
+  add(g, "ellipse", { cx: 372, cy: 348, rx: 90, ry: 9, fill: "#1A0E10", opacity: 0.22 }); add(g, "path", { d, fill: "#DE9148" });
+  add(g, "path", { d: "M350 296q6 24 -2 50M318 288q-6 22 -20 36M296 262q-14 8 -34 6M294 226q-12 -2 -28 -10", fill: "none", stroke: "#A8552B", "stroke-width": 9, "stroke-linecap": "round", opacity: 0.6 });
+}
+function frame() { const c = $("card"), s = $("lace"), w = c.offsetWidth, h = c.offsetHeight; if (!w) return; s.setAttribute("viewBox", `0 0 ${w} ${h}`); $("lacePath").setAttribute("d", lace(w, h, 8)); const l = $("laceLine"); l.setAttribute("width", w - 38); l.setAttribute("height", h - 38); }
+$("seal").setAttribute("d", PRINT);
+addEventListener("hashchange", show); addEventListener("resize", frame); if (document.fonts && document.fonts.ready) document.fonts.ready.then(frame);
+show();
+</script>
+</body>
+</html>
